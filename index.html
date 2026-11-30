@@ -462,5 +462,15 @@
       if (sel && subj && /flood/i.test(sel.value) && !/^FLOOD/.test(subj.value)) subj.value = 'FLOOD REPAIR — ' + subj.value;
     }));
   </script>
+  <script data-lead-alert>
+    document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f => f.addEventListener('submit', () => {
+      const sel = f.querySelector('[name="project_type"]');
+      const type = sel ? sel.value : '';
+      fetch('https://formsubmit.co/ajax/hello@papertohome.com', { method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: 'Lead alert: builtbyrainier.com' + (/flood/i.test(type) ? ' (FLOOD)' : ''), _template: 'table', _captcha: 'false',
+          site: location.hostname, page: location.pathname, job_type: type || 'not picked', time: new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }) }) }).catch(() => {});
+    }));
+  </script>
 </body>
 </html>
