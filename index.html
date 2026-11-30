@@ -140,6 +140,9 @@
     }
 
     /* ── CONTACT STRIP ── */
+    .flood-band { background: var(--dark); padding: 80px 60px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+    .flood-band p:not(.section-label) { color: rgba(245,240,232,0.75); font-size: 15px; font-weight: 300; line-height: 1.8; margin-bottom: 28px; }
+    @media (max-width: 960px) { .flood-band { grid-template-columns: 1fr; padding: 60px 24px; gap: 24px; } }
     .contact-strip {
       background: var(--bg);
       padding: 100px 60px;
@@ -357,6 +360,18 @@
     <div class="legacy-photo"></div>
   </section>
 
+  <!-- FLOOD REPAIR -->
+  <section class="flood-band">
+    <div>
+      <p class="section-label section-label--dark">Flood &amp; Water Damage</p>
+      <h2 class="section-headline" style="color:var(--ink-lt);">Flooded? We'll <em>build it back.</em></h2>
+    </div>
+    <div>
+      <p>Once your home is dried out, we rebuild it to the same standard as our new homes: walls, floors, cabinets, doors, trim and structural repairs, with permits done right. Florida Certified Building Contractor, License # CBC1254103.</p>
+      <a href="flood-repair.html" class="btn-gold">Flood Repair &amp; Rebuilds</a>
+    </div>
+  </section>
+
   <!-- CONTACT STRIP -->
   <section class="contact-strip">
     <div class="contact-left">
@@ -384,9 +399,15 @@
           <input type="text" name="last_name" placeholder="Last name" />
         </div>
       </div>
-      <div class="contact-field">
-        <label>Email</label>
-        <input type="email" name="email" required placeholder="you@email.com" />
+      <div class="contact-row">
+        <div class="contact-field">
+          <label>Email</label>
+          <input type="email" name="email" required placeholder="you@email.com" />
+        </div>
+        <div class="contact-field">
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="(407) 555-0100" />
+        </div>
       </div>
       <div class="contact-field">
         <label>What can we help you build?</label>
@@ -394,6 +415,8 @@
           <option value="">Select one</option>
           <option>Custom Home — I have a lot</option>
           <option>Custom Home — Still searching for a lot</option>
+          <option>Flood or Water Damage Repair</option>
+          <option>Remodel or Renovation</option>
           <option>Investor Partnership</option>
           <option>Other</option>
         </select>
@@ -413,6 +436,7 @@
       <li><a href="work.html">Our Work</a></li>
       <li><a href="story.html">Our Story</a></li>
       <li><a href="contact.html">Contact</a></li>
+      <li><a href="flood-repair.html">Flood Repair</a></li>
     </ul>
     <div class="footer-contact">
       <a href="tel:4072423515">(407) 242-3515</a>
@@ -432,5 +456,11 @@
     });
   </script>
 
+  <script data-flood-subject>
+    document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f => f.addEventListener('submit', () => {
+      const sel = f.querySelector('select[name="project_type"]'), subj = f.querySelector('input[name="_subject"]');
+      if (sel && subj && /flood/i.test(sel.value) && !/^FLOOD/.test(subj.value)) subj.value = 'FLOOD REPAIR — ' + subj.value;
+    }));
+  </script>
 </body>
 </html>

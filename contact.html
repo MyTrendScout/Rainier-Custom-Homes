@@ -320,6 +320,8 @@
           <option value="">Select one</option>
           <option>I have a lot and want to build a custom home</option>
           <option>I'm looking for a lot in a specific neighborhood</option>
+          <option>Flood or Water Damage Repair</option>
+          <option>Remodel or Renovation</option>
           <option>I'm interested in an existing spec home</option>
           <option>I'm an investor with a lot or teardown</option>
           <option>Just exploring — want to learn more</option>
@@ -436,6 +438,7 @@
       <li><a href="work.html">Our Work</a></li>
       <li><a href="story.html">Our Story</a></li>
       <li><a href="contact.html">Contact</a></li>
+      <li><a href="flood-repair.html">Flood Repair</a></li>
     </ul>
     <div class="footer-contact">
       <a href="tel:4072423515">(407) 242-3515</a>
@@ -456,5 +459,11 @@
     });
   </script>
 
+  <script data-flood-subject>
+    document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f => f.addEventListener('submit', () => {
+      const sel = f.querySelector('select[name="project_type"]'), subj = f.querySelector('input[name="_subject"]');
+      if (sel && subj && /flood/i.test(sel.value) && !/^FLOOD/.test(subj.value)) subj.value = 'FLOOD REPAIR — ' + subj.value;
+    }));
+  </script>
 </body>
 </html>
